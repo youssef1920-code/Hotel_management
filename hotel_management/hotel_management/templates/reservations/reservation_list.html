@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Mes Réservations{% endblock %}
+{% block content %}
+<h2 class="mb-4">Mes Réservations</h2>
+
+<a href="{% url 'reservations:reservation_create' %}" class="btn btn-success mb-3">Nouvelle réservation</a>
+
+<div class="table-responsive">
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Hôtel</th>
+            <th>Chambre</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Invités</th>
+            <th>Paiement</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reservation in reservations %}
+        <tr>
+            <td>{{ reservation.room.hotel.name }}</td>
+            <td>{{ reservation.room.name }}</td>
+            <td>{{ reservation.check_in }}</td>
+            <td>{{ reservation.check_out }}</td>
+            <td>{{ reservation.guests }}</td>
+            <td>
+                {% if reservation.payment.status == 'pending' %}
+                    <a href="{% url 'payments:make_payment' reservation.payment.id %}" class="btn btn-success btn-sm">
+                        Payer
+                    </a>
+                {% else %}
+                    <span class="badge bg-success">Payé</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">Aucune réservation pour le moment.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

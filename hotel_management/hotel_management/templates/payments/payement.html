@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payments{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<h2>Payments</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Reservation</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payment in payments %}
+        <tr>
+            <td>{{ payment.reservation.user.username }}</td>
+            <td>{{ payment.reservation.room.name }}</td>
+            <td>{{ payment.amount }}</td>
+            <td>{{ payment.paid_at }}</td>
+            <td>{{ payment.status }}</td>
+            <td>
+                {% if payment.status == 'pending' %}
+                    <a href="{% url 'payments:make_payment' payment.id %}" class="btn btn-success">Payer</a>
+                {% else %}
+                    Payé
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

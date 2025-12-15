@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Dashboard Admin</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Utilisateurs</h5>
+                    <p class="card-text">{{ total_users }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Réservations</h5>
+                    <p class="card-text">{{ total_reservations }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Chambres</h5>
+                    <p class="card-text">{{ total_rooms }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Paiements</h5>
+                    <p class="card-text">{{ total_payments }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Statistiques par hôtel</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Hôtel</th>
+                <th>Chambres</th>
+                <th>Réservations</th>
+                <th>Revenu prévu</th>
+                <th>Revenu réalisé</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in hotel_data %}
+            <tr>
+                <td>{{ data.hotel.name }}</td>
+                <td>{{ data.num_rooms }}</td>
+                <td>{{ data.num_reservations }}</td>
+                <td>{{ data.revenue_expected }} €</td>
+                <td>{{ data.revenue_realized }} €</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

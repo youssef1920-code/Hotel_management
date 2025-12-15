@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Hotels{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Nos Hôtels</h2>
+
+<div class="row">
+    {% for hotel in object_list %}
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <img src="{{ hotel.image.url }}" alt="{{ hotel.name }}">
+
+            <div class="card-body">
+                <h5>{{ hotel.name }}</h5>
+                <p>{{ hotel.description|truncatechars:100 }}</p>
+
+                <a href="{% url 'hotels:hotel_detail' hotel.id %}"
+                   class="btn btn-primary btn-sm">
+                    Voir détails
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
